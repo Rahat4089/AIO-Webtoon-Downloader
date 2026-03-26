@@ -4,6 +4,7 @@ lxml
 Pillow
 pypdf
 requests
+pyrofork           # Telegram bot framework (Pyrogram-compatible fork)
 pywidevine
 cryptography
 playwright>=1.40.0  # Required for MangaFire VRF generation

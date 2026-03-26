@@ -21,6 +21,7 @@ The most versatile, feature-rich & customizable tool to download webtoons (manhw
 - [🌐 Supported Sites](#-supported-sites)
 - [🧰 Installation](#-installation)  
 - [🚀 Usage](#-usage)  
+- [🤖 Telegram Bot UI (Pyrofork)](#-telegram-bot-ui-pyrofork)
 - [⚙️ Options](#%EF%B8%8F-options)  
 - [🔐 Cookie Setup](#-cookie-setup)  
 - [📖 Examples](#-examples)  
@@ -182,7 +183,67 @@ python3 aio-dl.py [OPTIONS] COMIC_URL [COMIC_URL ...]
 python3 gui.py
 ```
 
+**Telegram bot interface (Pyrofork):**
+```bash
+python3 telegram_bot.py
+```
+
 Run `python3 aio-dl.py --help` for the full option list.
+
+---
+
+## 🤖 Telegram Bot UI (Pyrofork)
+
+This project now includes a Telegram bot UI powered by **Pyrofork** (`telegram_bot.py`).
+It provides a button-driven control panel for format, layout, quality/scaling, and runtime flags,
+then launches `aio-dl.py` and streams live status/log updates in chat.
+
+### 1) Create your Telegram bot
+
+- Open [@BotFather](https://t.me/BotFather)
+- Create a bot with `/newbot`
+- Copy your bot token
+
+### 2) Get Telegram API credentials
+
+- Go to <https://my.telegram.org>
+- Create an API application
+- Copy:
+  - `api_id`
+  - `api_hash`
+
+### 3) Export environment variables
+
+```bash
+export API_ID="123456"
+export API_HASH="your_api_hash"
+export BOT_TOKEN="123456:AA..."
+# Optional:
+export AIO_OUTPUT_DIR="comics"
+```
+
+### 4) Run bot
+
+```bash
+python3 telegram_bot.py
+```
+
+### 5) Bot commands
+
+- `/start` → Main menu
+- `/setup` → Open interactive setup panel
+- `/help` → Quick usage help
+
+### UI features
+
+- Inline buttons for:
+  - format (`epub`, `pdf`, `cbz`)
+  - EPUB layout (`vertical`, `page`)
+  - quality/scaling increments
+  - toggleable flags (`save_params`, `keep_chapters`, etc.)
+- Text prompts for URLs, chapters, language, groups, output path, cookies, split, and jobs
+- Start/Stop controls for active downloads
+- Live rolling log preview while download is running
 
 ---
 
